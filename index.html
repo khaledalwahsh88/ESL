@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Detective 🍔 - Grade 9 English Simple Present Game</title>
+    <meta name="description" content="An interactive English learning web application for Grade 9 students in Jordan to master Simple Present tense and Food Vocabulary.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Elements -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Top Header Navigation -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">🔍</span>
+                <div class="brand-text">
+                    <h1>Food Detective</h1>
+                    <p class="subtitle">Grade 9 • Simple Present & Food Vocabulary</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+                    <span id="soundIcon">🔊</span>
+                </button>
+                <button id="restartHeaderBtn" class="icon-btn" title="Restart Game" aria-label="Restart Game">
+                    <span>🔄</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-label">Progress</span>
+                <span class="stat-value" id="progressText">1 / 20</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Score</span>
+                <span class="stat-value score-val" id="scoreText">0</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Streak</span>
+                <span class="stat-value streak-val" id="streakText">🔥 x0</span>
+            </div>
+        </section>
+
+        <!-- Main Game Area -->
+        <main class="game-card" id="gameCard">
+            <!-- Detective Clue Header -->
+            <div class="clue-header">
+                <div class="detective-avatar">
+                    <span class="avatar-emoji">🕵️‍♂️</span>
+                </div>
+                <div class="speech-bubble">
+                    <span class="badge case-badge" id="caseBadge">Case File #1</span>
+                    <h2 class="clue-sentence" id="clueSentence">
+                        Loading case file...
+                    </h2>
+                    <p class="clue-hint-text" id="clueHint">Find the correct food item or verb form to solve the mystery!</p>
+                </div>
+            </div>
+
+            <!-- Interactive Options Grid -->
+            <div class="options-grid" id="optionsGrid">
+                <!-- Option buttons generated dynamically via JS -->
+            </div>
+
+            <!-- Feedback Banner -->
+            <div class="feedback-banner hidden" id="feedbackBanner">
+                <div class="feedback-content">
+                    <span class="feedback-icon" id="feedbackIcon">✅</span>
+                    <div class="feedback-text">
+                        <h3 id="feedbackTitle">Excellent Detective Work!</h3>
+                        <p id="feedbackDetail">"She drinks" uses the third-person singular -s rule in Simple Present.</p>
+                    </div>
+                </div>
+                <button id="nextBtn" class="btn btn-primary">
+                    <span>Next Case</span>
+                    <span class="btn-arrow">➡️</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Results Modal -->
+        <div class="modal-overlay hidden" id="resultsModal">
+            <div class="modal-card">
+                <div class="trophy-container">
+                    <span class="trophy-emoji" id="resultTrophy">🏆</span>
+                </div>
+
+                <h2 id="resultTitle" class="result-title">Case Closed!</h2>
+                <p id="resultSubtitle" class="result-subtitle">You are a Master Food Detective!</p>
+
+                <!-- Rating Stars -->
+                <div class="stars-rating" id="starsContainer">
+                    <span class="star lit">⭐</span>
+                    <span class="star lit">⭐</span>
+                    <span class="star lit">⭐</span>
+                </div>
+
+                <!-- Score Summary Cards -->
+                <div class="results-stats">
+                    <div class="res-stat">
+                        <span class="res-label">Final Score</span>
+                        <span class="res-value" id="finalScoreVal">180</span>
+                    </div>
+                    <div class="res-stat">
+                        <span class="res-label">Accuracy</span>
+                        <span class="res-value" id="accuracyVal">90%</span>
+                    </div>
+                    <div class="res-stat">
+                        <span class="res-label">Max Streak</span>
+                        <span class="res-value" id="maxStreakVal">🔥 8</span>
+                    </div>
+                </div>
+
+                <!-- Educational Summary Box -->
+                <div class="educational-summary">
+                    <h4>💡 Grammar & Vocabulary Rules Reviewed:</h4>
+                    <ul>
+                        <li><strong>He / She / It</strong> ➡️ verb + <strong>-s / -es</strong> (e.g., <em>eats, drinks, likes</em>).</li>
+                        <li><strong>I / You / We / They</strong> ➡️ <strong>base verb</strong> (e.g., <em>eat, drink, like</em>).</li>
+                        <li>Essential Food Vocabulary (Milk, Cheese, Rice, Fish, Bread, Fruits, etc.).</li>
+                    </ul>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="playAgainBtn" class="btn btn-primary btn-large">
+                        <span>Play Again 🔄</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas overlay -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
